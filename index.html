@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Resignation Letter Generator</title>
+<meta name="description" content="Create, edit, print and save professional resignation letters for free.">
+
+<style>
+:root {
+  --navy: #142b45;
+  --blue: #245b91;
+  --light: #f3f6fa;
+  --border: #dce3eb;
+  --text: #263445;
+  --muted: #718096;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light);
+  color: var(--text);
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 23px 7%;
+}
+
+.header-inner {
+  max-width: 1250px;
+  margin: auto;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+header p {
+  margin: 7px 0 0;
+  color: #cbd7e5;
+  font-size: 13px;
+}
+
+.container {
+  max-width: 1250px;
+  margin: 35px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.panel {
+  background: white;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(20,43,69,.04);
+}
+
+.panel h2 {
+  font-size: 19px;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+
+.description {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 23px;
+  line-height: 1.5;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 7px;
+  color: #405168;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  background: white;
+  color: var(--text);
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--blue);
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 10px;
+}
+
+.preview-header h2 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--navy);
+}
+
+.status {
+  color: #28734a;
+  font-size: 11px;
+  background: #e8f5ed;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.paper {
+  background: white;
+  min-height: 800px;
+  padding: 65px 65px;
+  border: 1px solid var(--border);
+  box-shadow: 0 5px 20px rgba(20,43,69,.06);
+  color: #222;
+  font-family: "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.paper [contenteditable="true"]:focus {
+  outline: 1px dashed #9ab7d6;
+  outline-offset: 4px;
+}
+
+.paper .letter-date {
+  margin-bottom: 25px;
+}
+
+.paper .subject {
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+.paper p {
+  margin-bottom: 17px;
+}
+
+.signature {
+  margin-top: 35px;
+}
+
+.signature strong {
+  display: block;
+  margin-top: 15px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 12px 17px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 12px;
+  transition: .2s;
+}
+
+button:hover {
+  opacity: .88;
+  transform: translateY(-1px);
+}
+
+.primary {
+  background: var(--navy);
+  color: white;
+}
+
+.secondary {
+  background: #e9eef5;
+  color: var(--navy);
+}
+
+.success {
+  background: #236b4a;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .paper {
+    padding: 40px 30px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 20mm;
+  }
+
+  body {
+    background: white;
+  }
+
+  header, .form-panel, .preview-header,
+  .actions, footer {
+    display: none !important;
+  }
+
+  .container {
+    display: block;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+
+  .preview-panel {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .paper {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    min-height: 0;
+    font-size: 12pt;
+    line-height: 1.7;
+  }
+
+  .paper [contenteditable="true"]:focus {
+    outline: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>Resignation Letter Generator</h1>
+    <p>Create professional resignation letters in minutes.</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- LEFT: INPUT FORM -->
+
+  <section class="panel form-panel">
+
+    <h2>Letter Information</h2>
+    <div class="description">
+      Enter your information below. Your resignation letter will
+      automatically update in the preview.
+    </div>
+
+    <div class="field">
+      <label for="employee">Your Full Name</label>
+      <input id="employee" placeholder="e.g. John Michael Smith">
+    </div>
+
+    <div class="field">
+      <label for="address">Your Address</label>
+      <input id="address" placeholder="City, State / Country">
+    </div>
+
+    <div class="field">
+      <label for="email">Email Address (Optional)</label>
+      <input id="email" type="email" placeholder="your@email.com">
+    </div>
+
+    <div class="field">
+      <label for="company">Company Name</label>
+      <input id="company" placeholder="Company Name">
+    </div>
+
+    <div class="field">
+      <label for="manager">Manager / HR Name</label>
+      <input id="manager" placeholder="e.g. Human Resources Manager">
+    </div>
+
+    <div class="field">
+      <label for="position">Your Position</label>
+      <input id="position" placeholder="e.g. Customer Service Representative">
+    </div>
+
+    <div class="field">
+      <label for="date">Letter Date</label>
+      <input id="date" type="date">
+    </div>
+
+    <div class="field">
+      <label for="lastday">Last Working Day</label>
+      <input id="lastday" type="date">
+    </div>
+
+    <div class="field">
+      <label for="reason">Reason for Resignation (Optional)</label>
+      <textarea id="reason" placeholder="e.g. Personal reasons, career growth, family matters..."></textarea>
+    </div>
+
+    <div class="field">
+      <label for="tone">Letter Style</label>
+      <select id="tone">
+        <option value="professional">Professional and Formal</option>
+        <option value="grateful">Professional and Appreciative</option>
+        <option value="simple">Simple and Direct</option>
+      </select>
+    </div>
+
+    <button class="primary" style="width:100%" onclick="generateLetter()">
+      Generate Resignation Letter
+    </button>
+
+    <button class="secondary" style="width:100%;margin-top:10px"
+      onclick="resetForm()">
+      Clear Form
+    </button>
+
+  </section>
+
+  <!-- RIGHT: LETTER PREVIEW -->
+
+  <section class="panel preview-panel">
+
+    <div class="preview-header">
+      <h2>Letter Preview</h2>
+      <span class="status">Editable Document</span>
+    </div>
+
+    <div class="description">
+      You can also click directly on the letter below to edit its contents.
+    </div>
+
+    <article class="paper" id="letter">
+
+      <div contenteditable="true" id="letterContent">
+
+        <div class="letter-date">[Letter Date]</div>
+
+        <p>
+          [Your Full Name]<br>
+          [Your Address]
+        </p>
+
+        <p>
+          [Manager / HR Name]<br>
+          [Company Name]
+        </p>
+
+        <p class="subject">
+          Subject: Formal Resignation Letter
+        </p>
+
+        <p>Dear [Manager / HR Name],</p>
+
+        <p>
+          Please accept this letter as my formal notice of resignation
+          from my position as [Your Position] at [Company Name].
+          My intended last working day will be [Last Working Day].
+        </p>
+
+        <p>
+          I sincerely appreciate the opportunities and experiences
+          I have gained during my time with the company.
+        </p>
+
+        <p>
+          I am committed to assisting with a smooth transition
+          during my remaining time.
+        </p>
+
+        <p>Thank you for your understanding.</p>
+
+        <div class="signature">
+          Sincerely,<br><br><br>
+          <strong>[Your Full Name]</strong>
+        </div>
+
+      </div>
+    </article>
+
+    <div class="actions">
+
+      <button class="success" onclick="downloadPDF()">
+        Download as PDF
+      </button>
+
+      <button class="primary" onclick="window.print()">
+        Print Letter
+      </button>
+
+      <button class="secondary" onclick="generateLetter()">
+        Refresh Preview
+      </button>
+
+    </div>
+
+    <p style="font-size:11px;color:#718096;margin-top:15px">
+      Tip: You can edit the letter directly before printing or saving it.
+      Your information is processed in your browser.
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  Resignation Letter Generator &copy; <span id="year"></span>.
+  Free professional document tool.
+</footer>
+
+<script>
+
+const fields = [
+  "employee",
+  "address",
+  "email",
+  "company",
+  "manager",
+  "position",
+  "date",
+  "lastday",
+  "reason",
+  "tone"
+];
+
+function value(id) {
+  return document.getElementById(id).value.trim();
+}
+
+function safe(text) {
+  return String(text).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
+
+function formatDate(date) {
+  if (!date) return "[Not specified]";
+
+  return new Date(date + "T12:00:00").toLocaleDateString(
+    "en-US",
+    {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    }
+  );
+}
+
+function generateLetter() {
+
+  const name = safe(value("employee") || "[Your Full Name]");
+  const address = safe(value("address") || "[Your Address]");
+  const email = safe(value("email"));
+  const company = safe(value("company") || "[Company Name]");
+  const manager = safe(value("manager") || "Human Resources Manager");
+  const position = safe(value("position") || "[Your Position]");
+  const date = formatDate(value("date"));
+  const lastday = formatDate(value("lastday"));
+  const reason = safe(value("reason"));
+  const tone = value("tone");
+
+  let opening =
+    `Please accept this letter as my formal notice of resignation from my position as ${position} at ${company}. My intended last working day will be ${lastday}.`;
+
+  let appreciation =
+    "I sincerely appreciate the opportunities and experiences I have gained during my time with the company.";
+
+  let closing =
+    "I am committed to assisting with a smooth transition during my remaining time.";
+
+  if (tone === "grateful") {
+    appreciation =
+      "I would like to express my sincere gratitude for the support, guidance, and valuable experiences I have received during my employment.";
+    closing =
+      "I will do my best to ensure a smooth handover of my responsibilities and support the team during this transition.";
+  }
+
+  if (tone === "simple") {
+    appreciation =
+      "Thank you for the opportunity to work with the company.";
+    closing =
+      "I will coordinate the necessary handover of my responsibilities before my departure.";
+  }
+
+  const reasonParagraph = reason
+    ? `<p>The reason for my resignation is ${reason}.</p>`
+    : "";
+
+  document.getElementById("letterContent").innerHTML = `
+    <div class="letter-date">${date}</div>
+
+    <p>
+      ${name}<br>
+      ${address}
+      ${email ? "<br>" + safe(email) : ""}
+    </p>
+
+    <p>
+      ${manager}<br>
+      ${company}
+    </p>
+
+    <p class="subject">
+      Subject: Formal Resignation Letter
+    </p>
+
+    <p>Dear ${manager},</p>
+
+    <p>${opening}</p>
+
+    ${reasonParagraph}
+
+    <p>${appreciation}</p>
+
+    <p>${closing}</p>
+
+    <p>Thank you for your understanding.</p>
+
+    <div class="signature">
+      Sincerely,<br><br><br>
+      <strong>${name}</strong>
+    </div>
+  `;
+}
+
+function downloadPDF() {
+  window.print();
+}
+
+function resetForm() {
+  fields.forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  document.getElementById("tone").value = "professional";
+
+  generateLetter();
+}
+
+document.getElementById("date").value =
+  new Date().toLocaleDateString("en-CA");
+
+fields.forEach(id => {
+  document.getElementById(id).addEventListener("input", generateLetter);
+  document.getElementById(id).addEventListener("change", generateLetter);
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+generateLetter();
+
+</script>
+
+</body>
+</html>
