@@ -1,19 +1,19 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pam">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Resignation Letter Generator</title>
-<meta name="description" content="Create, edit, print and save professional resignation letters for free.">
+<title>John Mark Cariño | Resignation Letter</title>
+<meta name="description" content="Personalized Kapampangan Immediate Resignation Letter - Sagad Enterprises">
 
 <style>
 :root {
-  --navy: #142b45;
-  --blue: #245b91;
-  --light: #f3f6fa;
-  --border: #dce3eb;
+  --navy: #182b40;
+  --blue: #355879;
+  --gold: #c49b55;
+  --light: #f5f3ee;
   --text: #263445;
   --muted: #718096;
 }
@@ -25,146 +25,200 @@
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  background: var(--light);
+  background:
+    radial-gradient(circle at 10% 20%, #e8dfd1 0, transparent 25%),
+    radial-gradient(circle at 90% 80%, #e3e8ed 0, transparent 25%),
+    #f5f3ee;
   color: var(--text);
+  position: relative;
+}
+
+/* DOG THEMED BACKGROUND */
+
+body::before {
+  content: "🐾";
+  position: fixed;
+  top: 12%;
+  left: 3%;
+  font-size: 100px;
+  opacity: .10;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+
+body::after {
+  content: "🐕";
+  position: fixed;
+  bottom: 5%;
+  right: 3%;
+  font-size: 125px;
+  opacity: .09;
+  pointer-events: none;
 }
 
 header {
-  background: var(--navy);
+  background: linear-gradient(120deg, #182b40, #355879);
   color: white;
-  padding: 23px 7%;
+  padding: 30px 7%;
+  border-bottom: 4px solid var(--gold);
+  position: relative;
 }
 
 .header-inner {
-  max-width: 1250px;
+  max-width: 1200px;
   margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
 }
 
-header h1 {
+.brand h1 {
   margin: 0;
   font-size: 25px;
+  letter-spacing: .4px;
 }
 
-header p {
-  margin: 7px 0 0;
-  color: #cbd7e5;
+.brand p {
+  margin: 8px 0 0;
+  color: #d5dfeb;
   font-size: 13px;
+}
+
+.dog-icon {
+  font-size: 52px;
 }
 
 .container {
-  max-width: 1250px;
-  margin: 35px auto;
+  max-width: 1150px;
+  margin: 45px auto;
   padding: 0 20px;
-  display: grid;
-  grid-template-columns: 390px 1fr;
-  gap: 25px;
-  align-items: start;
 }
 
-.panel {
+.profile {
   background: white;
-  padding: 25px;
-  border: 1px solid var(--border);
+  border: 1px solid #e0d9cd;
+  border-left: 5px solid var(--gold);
+  padding: 23px;
   border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(20,43,69,.04);
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.04);
 }
 
-.panel h2 {
-  font-size: 19px;
+.profile h2 {
+  margin: 0 0 15px;
   color: var(--navy);
-  margin: 0 0 8px;
+  font-size: 18px;
 }
 
-.description {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 23px;
-  line-height: 1.5;
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
 
-.field {
-  margin-bottom: 16px;
-}
-
-label {
+.profile-item small {
   display: block;
-  font-size: 12px;
-  font-weight: bold;
-  margin-bottom: 7px;
-  color: #405168;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 5px;
 }
 
-input, textarea, select {
-  width: 100%;
-  padding: 11px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 13px;
-  outline: none;
+.profile-item strong {
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.workspace {
   background: white;
-  color: var(--text);
+  border-radius: 12px;
+  padding: 30px;
+  border: 1px solid #e3ded4;
+  box-shadow: 0 8px 30px rgba(0,0,0,.05);
 }
 
-input:focus, textarea:focus, select:focus {
-  border-color: var(--blue);
-}
-
-textarea {
-  min-height: 85px;
-  resize: vertical;
-}
-
-.preview-header {
+.workspace-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 18px;
-  gap: 10px;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
 }
 
-.preview-header h2 {
+.workspace-header h2 {
   margin: 0;
-  font-size: 19px;
+  font-size: 21px;
   color: var(--navy);
 }
 
 .status {
-  color: #28734a;
+  background: #e8f3eb;
+  color: #27633c;
+  padding: 7px 12px;
+  border-radius: 30px;
   font-size: 11px;
-  background: #e8f5ed;
-  padding: 6px 10px;
-  border-radius: 20px;
+  font-weight: bold;
 }
 
 .paper {
-  background: white;
-  min-height: 800px;
-  padding: 65px 65px;
-  border: 1px solid var(--border);
-  box-shadow: 0 5px 20px rgba(20,43,69,.06);
-  color: #222;
+  background: #fff;
+  max-width: 850px;
+  min-height: 950px;
+  margin: auto;
+  padding: 75px 85px;
+  border: 1px solid #e1e1e1;
+  box-shadow: 0 5px 25px rgba(0,0,0,.07);
   font-family: "Times New Roman", serif;
+  color: #222;
   font-size: 15px;
-  line-height: 1.8;
+  line-height: 1.9;
+  position: relative;
 }
 
-.paper [contenteditable="true"]:focus {
-  outline: 1px dashed #9ab7d6;
-  outline-offset: 4px;
+.paper::before {
+  content: "🐾";
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  font-size: 35px;
+  opacity: .12;
 }
 
-.paper .letter-date {
-  margin-bottom: 25px;
+.paper-header {
+  text-align: center;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 18px;
+  margin-bottom: 35px;
 }
 
-.paper .subject {
+.paper-header h2 {
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  letter-spacing: 2px;
+  color: var(--navy);
+  margin: 0;
+}
+
+.paper-header p {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+.letter-date {
+  margin-bottom: 30px;
+}
+
+.subject {
   font-weight: bold;
   margin: 25px 0;
 }
 
 .paper p {
-  margin-bottom: 17px;
+  margin-bottom: 18px;
 }
 
 .signature {
@@ -176,95 +230,136 @@ textarea {
   margin-top: 15px;
 }
 
+.edit-note {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  margin: 20px 0;
+}
+
 .actions {
   display: flex;
+  justify-content: center;
+  gap: 12px;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
+  margin-top: 25px;
 }
 
 button {
   border: none;
+  padding: 13px 21px;
   border-radius: 6px;
-  padding: 12px 17px;
-  cursor: pointer;
-  font-weight: bold;
   font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
   transition: .2s;
 }
 
 button:hover {
-  opacity: .88;
-  transform: translateY(-1px);
+  opacity: .85;
+  transform: translateY(-2px);
 }
 
-.primary {
-  background: var(--navy);
-  color: white;
-}
-
-.secondary {
-  background: #e9eef5;
-  color: var(--navy);
-}
-
-.success {
+.download {
   background: #236b4a;
   color: white;
 }
 
+.print {
+  background: var(--navy);
+  color: white;
+}
+
+.reset {
+  background: #e9eef5;
+  color: var(--navy);
+}
+
 footer {
   text-align: center;
-  padding: 25px;
+  padding: 30px 15px;
   color: var(--muted);
   font-size: 12px;
 }
 
-@media(max-width: 900px) {
-  .container {
-    grid-template-columns: 1fr;
+footer .paws {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+@media(max-width:700px) {
+  .header-inner {
+    align-items: flex-start;
+  }
+
+  .brand h1 {
+    font-size: 19px;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .workspace {
+    padding: 15px;
   }
 
   .paper {
-    padding: 40px 30px;
+    padding: 45px 25px;
+    min-height: 800px;
+    font-size: 14px;
+  }
+
+  .dog-icon {
+    font-size: 35px;
   }
 }
 
 @media print {
   @page {
     size: A4;
-    margin: 20mm;
+    margin: 18mm;
   }
 
   body {
-    background: white;
+    background: white !important;
   }
 
-  header, .form-panel, .preview-header,
-  .actions, footer {
+  body::before,
+  body::after,
+  header,
+  .profile,
+  .workspace-header,
+  .edit-note,
+  .actions,
+  footer {
     display: none !important;
   }
 
   .container {
-    display: block;
     margin: 0;
     padding: 0;
     max-width: none;
   }
 
-  .preview-panel {
+  .workspace {
     padding: 0;
     border: none;
     box-shadow: none;
   }
 
   .paper {
+    min-height: 0;
+    padding: 0;
     border: none;
     box-shadow: none;
-    padding: 0;
-    min-height: 0;
+    max-width: none;
     font-size: 12pt;
     line-height: 1.7;
+  }
+
+  .paper::before {
+    display: none;
   }
 
   .paper [contenteditable="true"]:focus {
@@ -278,323 +373,204 @@ footer {
 
 <header>
   <div class="header-inner">
-    <h1>Resignation Letter Generator</h1>
-    <p>Create professional resignation letters in minutes.</p>
+    <div class="brand">
+      <h1>Sagad Enterprises</h1>
+      <p>Personalized Resignation Letter</p>
+    </div>
+    <div class="dog-icon">🐕</div>
   </div>
 </header>
 
 <main class="container">
 
-  <!-- LEFT: INPUT FORM -->
+  <section class="profile">
+    <h2>Employee Information</h2>
 
-  <section class="panel form-panel">
+    <div class="profile-grid">
 
-    <h2>Letter Information</h2>
-    <div class="description">
-      Enter your information below. Your resignation letter will
-      automatically update in the preview.
+      <div class="profile-item">
+        <small>EMPLOYEE NAME</small>
+        <strong>John Mark Cariño</strong>
+      </div>
+
+      <div class="profile-item">
+        <small>POSITION</small>
+        <strong>Dog Style Manager</strong>
+      </div>
+
+      <div class="profile-item">
+        <small>COMPANY</small>
+        <strong>Sagad Enterprises</strong>
+      </div>
+
+      <div class="profile-item">
+        <small>MANAGER</small>
+        <strong>Joseph Joshua Galvez</strong>
+      </div>
+
+      <div class="profile-item">
+        <small>TEAM LEADER</small>
+        <strong>John Mark Patricio</strong>
+      </div>
+
+      <div class="profile-item">
+        <small>RESIGNATION TYPE</small>
+        <strong>Immediate Resignation</strong>
+      </div>
+
     </div>
-
-    <div class="field">
-      <label for="employee">Your Full Name</label>
-      <input id="employee" placeholder="e.g. John Michael Smith">
-    </div>
-
-    <div class="field">
-      <label for="address">Your Address</label>
-      <input id="address" placeholder="City, State / Country">
-    </div>
-
-    <div class="field">
-      <label for="email">Email Address (Optional)</label>
-      <input id="email" type="email" placeholder="your@email.com">
-    </div>
-
-    <div class="field">
-      <label for="company">Company Name</label>
-      <input id="company" placeholder="Company Name">
-    </div>
-
-    <div class="field">
-      <label for="manager">Manager / HR Name</label>
-      <input id="manager" placeholder="e.g. Human Resources Manager">
-    </div>
-
-    <div class="field">
-      <label for="position">Your Position</label>
-      <input id="position" placeholder="e.g. Customer Service Representative">
-    </div>
-
-    <div class="field">
-      <label for="date">Letter Date</label>
-      <input id="date" type="date">
-    </div>
-
-    <div class="field">
-      <label for="lastday">Last Working Day</label>
-      <input id="lastday" type="date">
-    </div>
-
-    <div class="field">
-      <label for="reason">Reason for Resignation (Optional)</label>
-      <textarea id="reason" placeholder="e.g. Personal reasons, career growth, family matters..."></textarea>
-    </div>
-
-    <div class="field">
-      <label for="tone">Letter Style</label>
-      <select id="tone">
-        <option value="professional">Professional and Formal</option>
-        <option value="grateful">Professional and Appreciative</option>
-        <option value="simple">Simple and Direct</option>
-      </select>
-    </div>
-
-    <button class="primary" style="width:100%" onclick="generateLetter()">
-      Generate Resignation Letter
-    </button>
-
-    <button class="secondary" style="width:100%;margin-top:10px"
-      onclick="resetForm()">
-      Clear Form
-    </button>
-
   </section>
 
-  <!-- RIGHT: LETTER PREVIEW -->
+  <section class="workspace">
 
-  <section class="panel preview-panel">
-
-    <div class="preview-header">
-      <h2>Letter Preview</h2>
-      <span class="status">Editable Document</span>
+    <div class="workspace-header">
+      <h2>Resignation Letter Preview</h2>
+      <span class="status">READY TO PRINT</span>
     </div>
 
-    <div class="description">
-      You can also click directly on the letter below to edit its contents.
-    </div>
+    <article class="paper">
 
-    <article class="paper" id="letter">
+      <div class="paper-header">
+        <h2>SAGAD ENTERPRISES</h2>
+        <p>FORMAL RESIGNATION DOCUMENT</p>
+      </div>
 
-      <div contenteditable="true" id="letterContent">
+      <div id="letterContent" contenteditable="true">
 
-        <div class="letter-date">[Letter Date]</div>
+        <div class="letter-date" id="letterDate"></div>
 
         <p>
-          [Your Full Name]<br>
-          [Your Address]
+          <strong>John Mark Cariño</strong><br>
+          Dog Style Manager<br>
+          Sagad Enterprises
         </p>
 
         <p>
-          [Manager / HR Name]<br>
-          [Company Name]
+          Joseph Joshua Galvez<br>
+          Manager<br>
+          Sagad Enterprises
+        </p>
+
+        <p>
+          John Mark Patricio<br>
+          Team Leader
         </p>
 
         <p class="subject">
-          Subject: Formal Resignation Letter
-        </p>
-
-        <p>Dear [Manager / HR Name],</p>
-
-        <p>
-          Pakisaup pung tanggapan ya ing surat a ini bilang pormal kung pamagpaalam king pamag-resign ku bilang [Your Position] at [Company Name].
-          My intended last working day will be [Last Working Day].
+          Paksa: Pormal a Surat ning Immediate Resignation
         </p>
 
         <p>
-          Taos-puso kung pasalamatan deng oportunidad at karanasan a akung atyu king panaun ning pamagobra ku king kompanya.
+          Ginu Joseph Joshua Galvez,
         </p>
 
         <p>
-          Handa ku pung tumulong para maging maayos ing pamaglipat ning obra at responsibilidad ku habang atin pa kung natitirang panaun king kompanya.".
+          Pakisaup pung tanggapan ya ing surat a ini bilang
+          pormal kung pamagpaalam king pamag-resign ku bilang
+          Dog Style Manager king Sagad Enterprises, a magkakabisa
+          kareng ngeni.
         </p>
 
-        <p>Dakal pung salamat king pamangaintindi yu.</p>
+        <p>
+          Taos-puso kung pasalamatan deng oportunidad at
+          karanasan a akung atyu king panaun ning pamagobra
+          ku king kompanya.
+        </p>
+
+        <p>
+          Pasensyanan yu pu nung ing desisyun kung ini ay bigla
+          at atin yang epekto king operasyon ning kompanya.
+          Handa ku pung tumulong king pamaglipat ning
+          kailangang impormasyon tungkol king responsibilidad ku.
+        </p>
+
+        <p>
+          Dakal pung salamat king suporta, pamangaintindi,
+          at oportunidad a ibie yu kaku.
+        </p>
 
         <div class="signature">
-          Sincerely,<br><br><br>
-          <strong>[Your Full Name]</strong>
+          Lubus a gumagalang,<br><br><br>
+
+          <strong>John Mark Cariño</strong>
+          Dog Style Manager<br>
+          Sagad Enterprises
         </div>
 
       </div>
+
     </article>
+
+    <p class="edit-note">
+      🐾 Malyari mong i-click ing surat upang i-edit ing lalam na.
+    </p>
 
     <div class="actions">
 
-      <button class="success" onclick="downloadPDF()">
-        Download as PDF
+      <button class="download" onclick="downloadPDF()">
+        ↓ DOWNLOAD PDF
       </button>
 
-      <button class="primary" onclick="window.print()">
-        Print Letter
+      <button class="print" onclick="window.print()">
+        PRINT LETTER
       </button>
 
-      <button class="secondary" onclick="generateLetter()">
-        Refresh Preview
+      <button class="reset" onclick="resetLetter()">
+        RESET LETTER
       </button>
 
     </div>
-
-    <p style="font-size:11px;color:#718096;margin-top:15px">
-      Tip: You can edit the letter directly before printing or saving it.
-      Your information is processed in your browser.
-    </p>
 
   </section>
 
 </main>
 
 <footer>
-  Resignation Letter Generator &copy; <span id="year"></span>.
-  Free professional document tool.
+  <div class="paws">🐾 🐕 🐾</div>
+  <strong>Sagad Enterprises</strong><br>
+  Personalized Resignation Letter<br>
+  &copy; <span id="year"></span>
 </footer>
 
 <script>
 
-const fields = [
-  "employee",
-  "address",
-  "email",
-  "company",
-  "manager",
-  "position",
-  "date",
-  "lastday",
-  "reason",
-  "tone"
-];
+// AUTOMATIC DATE
 
-function value(id) {
-  return document.getElementById(id).value.trim();
-}
+const today = new Date();
 
-function safe(text) {
-  return String(text).replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    }[char];
+document.getElementById("letterDate").textContent =
+  today.toLocaleDateString("en-PH", {
+    year: "numeric",
+    month: "long",
+    day: "numeric"
   });
-}
 
-function formatDate(date) {
-  if (!date) return "[Not specified]";
+document.getElementById("year").textContent =
+  today.getFullYear();
 
-  return new Date(date + "T12:00:00").toLocaleDateString(
-    "en-US",
-    {
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    }
-  );
-}
-
-function generateLetter() {
-
-  const name = safe(value("employee") || "[Your Full Name]");
-  const address = safe(value("address") || "[Your Address]");
-  const email = safe(value("email"));
-  const company = safe(value("company") || "[Company Name]");
-  const manager = safe(value("manager") || "Human Resources Manager");
-  const position = safe(value("position") || "[Your Position]");
-  const date = formatDate(value("date"));
-  const lastday = formatDate(value("lastday"));
-  const reason = safe(value("reason"));
-  const tone = value("tone");
-
-  let opening =
-    `Please accept this letter as my formal notice of resignation from my position as ${position} at ${company}. My intended last working day will be ${lastday}.`;
-
-  let appreciation =
-    "I sincerely appreciate the opportunities and experiences I have gained during my time with the company.";
-
-  let closing =
-    "I am committed to assisting with a smooth transition during my remaining time.";
-
-  if (tone === "grateful") {
-    appreciation =
-      "I would like to express my sincere gratitude for the support, guidance, and valuable experiences I have received during my employment.";
-    closing =
-      "I will do my best to ensure a smooth handover of my responsibilities and support the team during this transition.";
-  }
-
-  if (tone === "simple") {
-    appreciation =
-      "Thank you for the opportunity to work with the company.";
-    closing =
-      "I will coordinate the necessary handover of my responsibilities before my departure.";
-  }
-
-  const reasonParagraph = reason
-    ? `<p>The reason for my resignation is ${reason}.</p>`
-    : "";
-
-  document.getElementById("letterContent").innerHTML = `
-    <div class="letter-date">${date}</div>
-
-    <p>
-      ${name}<br>
-      ${address}
-      ${email ? "<br>" + safe(email) : ""}
-    </p>
-
-    <p>
-      ${manager}<br>
-      ${company}
-    </p>
-
-    <p class="subject">
-      Subject: Formal Resignation Letter
-    </p>
-
-    <p>Dear ${manager},</p>
-
-    <p>${opening}</p>
-
-    ${reasonParagraph}
-
-    <p>${appreciation}</p>
-
-    <p>${closing}</p>
-
-    <p>Thank you for your understanding.</p>
-
-    <div class="signature">
-      Sincerely,<br><br><br>
-      <strong>${name}</strong>
-    </div>
-  `;
-}
+// PDF DOWNLOAD
 
 function downloadPDF() {
   window.print();
 }
 
-function resetForm() {
-  fields.forEach(id => {
-    document.getElementById(id).value = "";
-  });
+// RESET ORIGINAL LETTER
 
-  document.getElementById("tone").value = "professional";
+const originalLetter =
+  document.getElementById("letterContent").innerHTML;
 
-  generateLetter();
+function resetLetter() {
+
+  const confirmReset = confirm(
+    "Gusto mu bang ibalik king orihinal a surat?"
+  );
+
+  if (confirmReset) {
+    document.getElementById("letterContent").innerHTML =
+      originalLetter;
+  }
+
 }
-
-document.getElementById("date").value =
-  new Date().toLocaleDateString("en-CA");
-
-fields.forEach(id => {
-  document.getElementById(id).addEventListener("input", generateLetter);
-  document.getElementById(id).addEventListener("change", generateLetter);
-});
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-generateLetter();
 
 </script>
 
